@@ -89,7 +89,22 @@ public static class Actions
             return "Вы взяли в руки: " + item.Name + ". Атака: " + player.Attack + ".";
         }
 
-        return item.Name + ": этот предмет нельзя использовать.";
+        if (item.Kind == Item.Armor)
+        {
+            Item old = player.Armor > 0
+             ? new Item("Щит", Item.Armor, player.Armor, 10)
+             : null;
+
+             player.Bag.RemoveAt(index);
+             player.EquipArmor(item);
+
+             if (old != null)
+                player.Bag.Add(old);
+
+          return "Вы надели: " + item.Name + ". Броня: " + player.Armor + ".";
+        }
+
+          return item.Name + ": этот предмет нельзя использовать.";
     }
 
     // Покупка товара номер number. Покупать можно, только стоя на клетке торговца.
